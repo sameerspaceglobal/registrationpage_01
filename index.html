@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Checkout — SPACE</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23021688'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,sans-serif' font-weight='800' font-size='14' fill='white'>S</text></svg>"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #021688;
+      --primary-dark: #000d5a;
+      --accent: #ff7200;
+      --surface: #f4f4f7;
+      --on-surface: #1a1a2e;
+      --muted: #6b6b80;
+      --outline: #e0e0ec;
+      --outline-strong: #c8c8d8;
+      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --shadow-card: 0 2px 24px rgba(2,22,136,.08), 0 1px 4px rgba(2,22,136,.04);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--surface);
+      color: var(--on-surface);
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--primary); height: 56px;
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .logo { font-weight: 800; font-size: 1.1rem; color: #fff; letter-spacing: .04em; text-decoration: none; }
+    .header-back {
+      position: absolute; left: 20px;
+      display: flex; align-items: center; gap: 4px;
+      color: rgba(255,255,255,.75); font-size: .78rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer; transition: color .2s;
+      border: none; background: none; font-family: var(--font);
+    }
+    .header-back:hover { color: #fff; }
+    .header-back .ms { font-size: 16px; }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 76px 20px calc(40px + env(safe-area-inset-bottom, 0px));
+      min-height: 100dvh;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: #fff; border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      width: 100%; max-width: 420px;
+      padding: 36px 32px 32px;
+      border: 1px solid var(--outline);
+    }
+    @media(max-width: 480px) {
+      .card { padding: 28px 20px 24px; }
+    }
+
+    /* ── CARD HEADER ── */
+    .card-eyebrow {
+      font-size: .72rem; font-weight: 700; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card-headline {
+      font-size: 1.45rem; font-weight: 800; color: var(--primary);
+      letter-spacing: -.02em; line-height: 1.1; margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .card-sub {
+      font-size: .84rem; color: var(--muted); line-height: 1.6;
+      margin-bottom: 26px; font-weight: 500;
+    }
+
+    /* ── OPTIONS ── */
+    /* Primary option — Sign In */
+    .opt-primary {
+      display: flex; flex-direction: column; gap: 0;
+      border: 1.5px solid var(--outline); border-radius: 12px;
+      overflow: hidden; margin-bottom: 10px;
+      transition: border-color .18s;
+    }
+    .opt-primary:hover { border-color: var(--primary); }
+    .opt-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px; cursor: pointer;
+    }
+    .opt-ico {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: var(--primary); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .opt-ico .ms { font-size: 18px; color: #fff; }
+    .opt-ico.light { background: #eef0fc; }
+    .opt-ico.light .ms { color: var(--primary); }
+    .opt-ico.grey { background: #f0f0f4; }
+    .opt-ico.grey .ms { color: var(--muted); }
+    .opt-text { flex: 1; min-width: 0; }
+    .opt-label { font-size: .84rem; font-weight: 800; color: var(--on-surface); text-transform: uppercase; letter-spacing: .02em; }
+    .opt-desc { font-size: .72rem; color: var(--muted); margin-top: 1px; line-height: 1.4; }
+    .opt-arrow { color: var(--outline-strong); flex-shrink: 0; }
+    .opt-arrow .ms { font-size: 20px; }
+    .opt-recommended {
+      font-size: .54rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+      background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 999px;
+      flex-shrink: 0; align-self: flex-start; margin-top: 2px;
+    }
+
+    /* ── DIVIDER ── */
+    .or-divider {
+      display: flex; align-items: center; gap: 10px;
+      margin: 14px 0; font-size: .7rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--outline-strong);
+    }
+    .or-divider::before, .or-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--outline);
+    }
+
+    /* ── SECONDARY OPTION ── */
+    .opt-secondary {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px; border: 1.5px solid var(--outline); border-radius: 12px;
+      cursor: pointer; margin-bottom: 8px; transition: border-color .18s, background .15s;
+      text-decoration: none; color: inherit;
+    }
+    .opt-secondary:hover { border-color: var(--primary); background: #fafafe; }
+    .opt-secondary:last-child { margin-bottom: 0; }
+
+    /* ── SIGN IN BUTTON (inside primary option) ── */
+    .btn-signin {
+      width: 100%; padding: 13px;
+      background: var(--primary); color: #fff; border: none;
+      border-top: 1px solid var(--outline);
+      font-family: var(--font); font-size: .82rem; font-weight: 800;
+      letter-spacing: .06em; text-transform: uppercase;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+      transition: background .18s; text-decoration: none;
+    }
+    .btn-signin:hover { background: var(--primary-dark); }
+    .btn-signin .ms { font-size: 15px; }
+
+    /* ── FOOTER NOTE ── */
+    .card-note {
+      margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--outline);
+      font-size: .72rem; color: var(--muted); text-align: center; line-height: 1.6;
+    }
+    .card-note a { color: var(--primary); font-weight: 700; }
+
+    /* ── CART PILL at top of card ── */
+    .cart-pill {
+      display: flex; align-items: center; gap: 7px;
+      background: #f0f2ff; border: 1px solid #dde2f8; border-radius: 999px;
+      padding: 5px 12px; margin-bottom: 18px; font-size: .72rem;
+      font-weight: 700; color: var(--primary); width: fit-content;
+    }
+    .cart-pill .ms { font-size: 14px; }
+    .cart-badge {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: .56rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 400px) {
+      .card-headline { font-size: 1.2rem; }
+      .opt-desc { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="space-cart.html" class="header-back">
+    <span class="material-symbols-outlined ms">arrow_back_ios</span>
+    Cart
+  </a>
+  <a href="space-homepage.html" class="logo">SPACE</a>
+</header>
+
+<main>
+  <div class="card">
+
+    <!-- Cart summary pill -->
+    <div class="cart-pill">
+      <span class="material-symbols-outlined ms">shopping_bag</span>
+      3 items in your bag
+      <div class="cart-badge">3</div>
+    </div>
+
+    <!-- Heading -->
+    <div class="card-eyebrow">Secure Checkout</div>
+    <h1 class="card-headline">How Would You<br/>Like to Continue?</h1>
+    <p class="card-sub">Sign in for faster checkout, saved addresses and order history.</p>
+
+    <!-- ── OPTION 1: SIGN IN (recommended) ── -->
+    <div class="opt-primary">
+      <div class="opt-head">
+        <div class="opt-ico">
+          <span class="material-symbols-outlined ms">person</span>
+        </div>
+        <div class="opt-text">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <div class="opt-label">Sign In</div>
+            <div class="opt-recommended">Recommended</div>
+          </div>
+          <div class="opt-desc">Access saved addresses, order history &amp; faster checkout</div>
+        </div>
+        <div class="opt-arrow"><span class="material-symbols-outlined ms">chevron_right</span></div>
+      </div>
+      <a href="space-auth.html" class="btn-signin">
+        <span class="material-symbols-outlined ms">login</span>
+        Sign In to My Account
+      </a>
+    </div>
+
+    <div class="or-divider">or</div>
+
+    <!-- ── OPTION 2: CREATE ACCOUNT ── -->
+    <a href="space-auth.html#create" class="opt-secondary">
+      <div class="opt-ico light">
+        <span class="material-symbols-outlined ms">person_add</span>
+      </div>
+      <div class="opt-text">
+        <div class="opt-label">Create Account</div>
+        <div class="opt-desc">New to SPACE? Join in seconds &amp; enjoy exclusive benefits</div>
+      </div>
+      <div class="opt-arrow"><span class="material-symbols-outlined ms">chevron_right</span></div>
+    </a>
+
+    <!-- ── OPTION 3: GUEST ── -->
+    <a href="space-checkout.html" class="opt-secondary">
+      <div class="opt-ico grey">
+        <span class="material-symbols-outlined ms">person_outline</span>
+      </div>
+      <div class="opt-text">
+        <div class="opt-label" style="color:var(--muted)">Continue as Guest</div>
+        <div class="opt-desc">No account needed — you can always create one after</div>
+      </div>
+      <div class="opt-arrow"><span class="material-symbols-outlined ms">chevron_right</span></div>
+    </a>
+
+    <!-- Footer note -->
+    <div class="card-note">
+      By continuing you agree to our <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a>.
+      Your data is always kept private and secure.
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>
